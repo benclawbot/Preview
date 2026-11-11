@@ -2487,6 +2487,11 @@ export class PreviewApp {
       this.setZoom(100);
       return;
     }
+    if (!isEditableTarget(event.target) && !command && !event.altKey && this.document?.kind === "epub" && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+      event.preventDefault();
+      void this.epubReader.turnPage(event.key === "ArrowRight" ? 1 : -1).catch((error) => toast(errorMessage(error), "error"));
+      return;
+    }
     if (!isEditableTarget(event.target) && (this.slideshowTimer || document.fullscreenElement) && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
       event.preventDefault();
       this.goToPage(this.currentPageNumber() + (event.key === "ArrowRight" ? 1 : -1));

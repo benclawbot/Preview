@@ -115,7 +115,10 @@ export class EpubReader {
       },
       img: {
         "max-width": "100%",
+        "max-height": "100vh",
         height: "auto",
+        "object-fit": "contain",
+        "vertical-align": "middle",
       },
     });
     rendition.themes.select("preview-reader");
@@ -130,7 +133,8 @@ export class EpubReader {
     this.current = Math.max(0, Math.min(this.total - 1, Math.trunc(initialPage)));
     this.events.onPosition(this.current, this.total, "", this.current <= 0, false);
     const cfi = book.locations.cfiFromLocation(this.current);
-    await rendition.display(cfi === "-1" ? undefined : cfi);
+    // Text locations omit image-only spine items, including many covers.
+    await rendition.display(this.current === 0 || cfi === "-1" ? undefined : cfi);
     if (generation === this.generation) {
       this.displayed = true;
       this.resize();
@@ -142,6 +146,10 @@ export class EpubReader {
   async goToPage(index: number): Promise<void> {
     if (!this.book || !this.rendition || this.total < 1) return;
     const page = Math.max(0, Math.min(this.total - 1, Math.trunc(index)));
+    if (page === 0) {
+      await this.rendition.display();
+      return;
+    }
     const cfi = this.book.locations.cfiFromLocation(page);
     if (cfi !== "-1") await this.rendition.display(cfi);
   }
