@@ -1,7 +1,7 @@
 # Preview
 
 <p align="center">
-  <img src="docs/preview-hero.png" alt="Preview — read EPUB books, work with PDFs, and edit pictures" width="100%">
+  <img src="assets/project-house-creative-hero.webp" alt="Preview — read EPUB books, work with PDFs, and edit pictures" width="100%">
 </p>
 
 <p align="center"><strong>One quiet place for your books, documents, and pictures.</strong><br>
