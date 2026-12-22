@@ -37,7 +37,7 @@ resvg = "0.49"
 rawloader = "0.37"
 jpeg2k = "0.10"
 openjpeg-sys = "1.0.12"
-rand = "0.9"
+rand = "0.10"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libheif-rs = { version = "3", features = ["embedded-libheif"] }
